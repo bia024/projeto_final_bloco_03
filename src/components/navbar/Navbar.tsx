@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { MagnifyingGlass, User, ShoppingCart } from '@phosphor-icons/react'
 import { Link, useNavigate } from 'react-router-dom'
+import { useCarrinho } from '../../contexts/CarrinhoContext'
 
 function Navbar() {
     const [busca, setBusca] = useState('')
@@ -16,6 +17,8 @@ function Navbar() {
     function handleKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
         if (e.key === 'Enter') handleBusca()
     }
+
+    const { totalItens } = useCarrinho()
 
     return (
         <div className="w-full bg-indigo-900 text-white">
@@ -58,11 +61,22 @@ function Navbar() {
                         </div>
                     </div>
 
-                    <Link to="/login" className="hover:underline">
-                        <User size={28} weight="bold" />
-                    </Link>
-                    <Link to="/carrinho" className="hover:underline">
+                    <div className="relative group">
+                        <Link to="/login" className="hover:underline">
+                            <User size={28} weight="bold" />
+                        </Link>
+                        <div className="absolute top-full right-0 pt-1 bg-indigo-800 rounded shadow-lg hidden group-hover:flex flex-col min-w-[160px] z-50">
+                            <Link to="/login" className="px-4 py-2 hover:bg-indigo-600">Login</Link>
+                            <Link to="/meuspedidos" className="px-4 py-2 hover:bg-indigo-600">Meus Pedidos</Link>
+                        </div>
+                    </div>
+                    <Link to="/carrinho" className="hover:underline relative">
                         <ShoppingCart size={28} weight="bold" />
+                        {totalItens > 0 && (
+                            <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-bold">
+                                {totalItens}
+                            </span>
+                        )}
                     </Link>
                 </div>
 

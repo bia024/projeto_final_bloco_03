@@ -1,13 +1,10 @@
 import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
 import { SyncLoader } from 'react-spinners'
 import type Categoria from '../../../models/Categoria'
 import { buscar } from '../../../services/Service'
 import CardCategoria from '../cardcategoria/CardCategoria'
 
 function ListaCategorias() {
-    const navigate = useNavigate()
-
     const [categorias, setCategorias] = useState<Categoria[]>([])
     const [isLoading, setIsLoading] = useState<boolean>(false)
 

@@ -1,0 +1,26 @@
+import { toast } from 'react-toastify'
+
+export function ToastAlerta(mensagem: string, tipo: string) {
+    switch (tipo) {
+        case 'sucesso':
+            toast.success(mensagem, {
+                position: 'top-right',
+                autoClose: 2000,
+                theme: 'colored'
+            })
+            break
+        case 'erro':
+            toast.error(mensagem, {
+                position: 'top-right',
+                autoClose: 2000,
+                theme: 'colored'
+            })
+            break
+        default:
+            toast.info(mensagem, {
+                position: 'top-right',
+                autoClose: 2000,
+                theme: 'colored'
+            })
+    }
+}

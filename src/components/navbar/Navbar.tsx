@@ -41,8 +41,23 @@ function Navbar() {
                 </div>
 
                 <div className="flex items-center gap-6 text-sm">
-                    <Link to="/categorias" className="hover:underline">Categorias</Link>
-                    <Link to="/cadastrarcategoria" className="hover:underline">Cadastrar Categoria</Link>
+
+                    <div className="relative group">
+                        <Link to="/categorias" className="hover:underline">Categorias</Link>
+                        <div className="absolute top-full left-0 pt-1 bg-indigo-800 rounded shadow-lg hidden group-hover:flex flex-col min-w-[180px] z-50">
+                            <Link to="/categorias" className="px-4 py-2 hover:bg-indigo-600">Ver Categorias</Link>
+                            <Link to="/cadastrarcategoria" className="px-4 py-2 hover:bg-indigo-600">Cadastrar Categoria</Link>
+                        </div>
+                    </div>
+
+                    <div className="relative group">
+                        <Link to="/produtos" className="hover:underline">Produtos</Link>
+                        <div className="absolute top-full left-0 pt-1 bg-indigo-800 rounded shadow-lg hidden group-hover:flex flex-col min-w-[180px] z-50">
+                            <Link to="/produtos" className="px-4 py-2 hover:bg-indigo-600">Ver Produtos</Link>
+                            <Link to="/cadastrarproduto" className="px-4 py-2 hover:bg-indigo-600">Cadastrar Produto</Link>
+                        </div>
+                    </div>
+
                     <Link to="/login" className="hover:underline">
                         <User size={28} weight="bold" />
                     </Link>

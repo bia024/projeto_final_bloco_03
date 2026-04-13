@@ -1,0 +1,41 @@
+import { MagnifyingGlass, User, ShoppingCart } from '@phosphor-icons/react'
+import { Link } from 'react-router-dom'
+
+function Navbar() {
+    return (
+        <div className="w-full bg-indigo-900 text-white">
+            <div className="container mx-auto flex justify-between items-center py-3 px-4">
+
+                <Link to="/home" className="flex items-center gap-2 text-2xl font-bold">
+                    <span className="text-red-500 text-3xl font-black">✚</span>
+                    FARMÁCIA
+                </Link>
+
+                <div className="flex items-center bg-white rounded overflow-hidden w-1/3">
+                    <input
+                        type="text"
+                        placeholder="Procurar"
+                        className="w-full px-4 py-2 text-gray-800 outline-none text-sm"
+                    />
+                    <button className="bg-blue-500 hover:bg-blue-600 px-3 py-2">
+                        <MagnifyingGlass size={20} color="white" weight="bold" />
+                    </button>
+                </div>
+
+                <div className="flex items-center gap-6 text-sm">
+                    <Link to="/categorias" className="hover:underline">Categorias</Link>
+                    <Link to="/cadastrarcategoria" className="hover:underline">Cadastrar Categoria</Link>
+                    <Link to="/" className="hover:underline">
+                        <User size={28} weight="bold" />
+                    </Link>
+                    <Link to="/" className="hover:underline">
+                        <ShoppingCart size={28} weight="bold" />
+                    </Link>
+                </div>
+
+            </div>
+        </div>
+    )
+}
+
+export default Navbar

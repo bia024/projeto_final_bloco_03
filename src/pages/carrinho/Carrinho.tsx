@@ -49,7 +49,7 @@ function Carrinho() {
                             </div>
                             <div className="flex items-center gap-2">
                                 <button
-                                    onClick={() => alterarQuantidade(produto.id, quantidade - 1)}
+                                    onClick={() => alterarQuantidade(produto.id, Math.max(1, quantidade - 1))}
                                     className="w-8 h-8 bg-indigo-200 hover:bg-indigo-400 rounded font-bold text-indigo-900"
                                 >-</button>
                                 <span className="w-6 text-center font-bold">{quantidade}</span>
